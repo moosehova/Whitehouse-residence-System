@@ -1,0 +1,6 @@
+{
+  "name": "Pebbles Hospitality Cloud",
+  "description": "Enterprise-grade multi-property Hospitality Cloud ERP Platform, featuring front office, housekeeping, restaurant POS, inventory, finance ledger, audit logs, event-driven workflows, and serverless AI insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

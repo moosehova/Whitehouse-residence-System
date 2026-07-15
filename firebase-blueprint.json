@@ -1,0 +1,80 @@
+{
+  "collections": {
+    "users": {
+      "id": "string",
+      "email": "string",
+      "role": "string",
+      "displayName": "string",
+      "branchId": "string"
+    },
+    "rooms": {
+      "id": "string",
+      "number": "string",
+      "type": "string",
+      "status": "string",
+      "price": "number",
+      "floor": "number",
+      "amenities": "array"
+    },
+    "reservations": {
+      "id": "string",
+      "guestId": "string",
+      "roomId": "string",
+      "checkIn": "timestamp",
+      "checkOut": "timestamp",
+      "status": "string",
+      "totalAmount": "number",
+      "paymentStatus": "string"
+    },
+    "guests": {
+      "id": "string",
+      "name": "string",
+      "email": "string",
+      "phone": "string",
+      "idType": "string",
+      "idNumber": "string",
+      "loyaltyPoints": "number"
+    },
+    "inventory": {
+      "id": "string",
+      "name": "string",
+      "category": "string",
+      "quantity": "number",
+      "unit": "string",
+      "minLevel": "number",
+      "price": "number"
+    },
+    "restaurant_orders": {
+      "id": "string",
+      "tableNumber": "string",
+      "items": "array",
+      "status": "string",
+      "total": "number",
+      "timestamp": "timestamp"
+    },
+    "staff": {
+      "id": "string",
+      "name": "string",
+      "department": "string",
+      "position": "string",
+      "salary": "number",
+      "joinDate": "timestamp"
+    },
+    "transactions": {
+      "id": "string",
+      "amount": "number",
+      "type": "string",
+      "category": "string",
+      "description": "string",
+      "timestamp": "timestamp"
+    },
+    "maintenance": {
+      "id": "string",
+      "roomId": "string",
+      "issue": "string",
+      "status": "string",
+      "priority": "string",
+      "createdAt": "timestamp"
+    }
+  }
+}
