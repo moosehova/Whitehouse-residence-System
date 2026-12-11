@@ -32,7 +32,7 @@ export function createAuth(env: AuthEnv) {
     trustedOrigins: [env.BETTER_AUTH_URL],
     emailAndPassword: {
       enabled: true,
-      requireEmailVerification: true,
+      disableSignUp: true,
       minPasswordLength: 12,
       maxPasswordLength: 128,
     },
