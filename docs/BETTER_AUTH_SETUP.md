@@ -19,7 +19,7 @@ Never commit any of these values.
 
 ## Email verification
 
-Email/password is enabled and email verification is required. Before allowing staff sign-in in a real environment, configure a transactional email provider and Better Auth's `sendVerificationEmail` and password-reset delivery callbacks. Do not disable verification simply to make the first login work.
+Email/password login is enabled, but public sign-up is disabled. Existing staff accounts must be provisioned through a controlled owner-only process. Configure a transactional email provider and Better Auth's verification and password-reset delivery callbacks before enabling invitation-based onboarding or self-service password resets.
 
 ## Initial administrator provisioning
 
