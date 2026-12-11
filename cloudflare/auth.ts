@@ -27,10 +27,11 @@ export function createAuth(env: AuthEnv) {
     user: {
       additionalFields: {
         propertyId: { type: "string", required: false, defaultValue: "Lusaka_Branch_001", input: false },
+        staffRole: { type: "string", required: false, defaultValue: "reception", input: false },
         isActive: { type: "boolean", required: false, defaultValue: true, input: false },
       },
     },
-    plugins: [admin({ defaultRole: "reception", adminRoles: ["admin"] })],
+    plugins: [admin({ defaultRole: "user", adminRoles: ["admin"] })],
     advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] }, useSecureCookies: true },
     session: { expiresIn: 60 * 60 * 12, updateAge: 60 * 60, cookieCache: { enabled: true, maxAge: 5 * 60 } },
   });
