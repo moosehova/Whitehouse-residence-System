@@ -1,4 +1,6 @@
 import React, { useState, Suspense } from 'react';
+import { useSession, signOut } from './lib/auth-client';
+import { LoginScreen } from './components/LoginScreen';
 import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
 import { FrontOffice } from './components/FrontOffice';
@@ -184,10 +186,28 @@ function AppContent() {
   );
 }
 
-export default function App() {
+function AuthGate() {
+  const { data: session, isPending } = useSession();
+
+  if (isPending) {
+    return <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-300"><Loader2 className="animate-spin mr-3" size={22} />Checking secure session...</div>;
+  }
+
+  if (!session?.user) return <LoginScreen />;
+
   return (
     <ERPProvider>
-      <AppContent />
+      <div className="relative">
+        <div className="fixed right-4 top-3 z-50 flex items-center gap-3 rounded-lg border border-slate-200 bg-white/95 px-3 py-2 text-xs shadow-lg backdrop-blur">
+          <span className="max-w-[180px] truncate font-medium text-slate-700">{session.user.email}</span>
+          <button onClick={() => signOut()} className="font-semibold text-indigo-600 hover:text-indigo-800">Sign out</button>
+        </div>
+        <AppContent />
+      </div>
     </ERPProvider>
   );
+}
+
+export default function App() {
+  return <AuthGate />;
 }
