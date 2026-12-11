@@ -16,7 +16,7 @@ import { Reports } from './components/Reports';
 import { SystemAdmin } from './components/SystemAdmin';
 import { OperationsMonitor } from "./components/OperationsMonitor";
 import { DocumentCentre } from "./components/DocumentCentre";
-import { ERPProvider } from './context/ERPContext';
+import { ERPProvider, type UserRole } from './context/ERPContext';
 import { motion, AnimatePresence } from 'motion/react';
 import { Loader2, Settings2, Database, Shield, Menu, LayoutDashboard, Hotel, ClipboardCheck, UtensilsCrossed, MoreHorizontal } from 'lucide-react';
 
@@ -195,11 +195,28 @@ function AuthGate() {
 
   if (!session?.user) return <LoginScreen />;
 
+  const allowedRoles: UserRole[] = ['admin', 'manager', 'reception', 'housekeeping', 'chef', 'waiter', 'accountant', 'hr', 'maintenance'];
+  const user = session.user;
+  const role = allowedRoles.includes(user.role as UserRole) ? user.role as UserRole : null;
+
+  if (user.isActive === false || !role) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
+        <div className="max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center">
+          <Shield className="mx-auto mb-4 text-amber-400" size={32} />
+          <h1 className="text-xl font-semibold text-white">Access unavailable</h1>
+          <p className="mt-2 text-sm text-slate-400">This staff account is inactive or has no valid role. Please contact your system administrator.</p>
+          <button onClick={() => signOut()} className="mt-6 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Sign out</button>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <ERPProvider>
+    <ERPProvider initialRole={role} initialProperty={user.propertyId || 'Lusaka_Branch_001'}>
       <div className="relative">
         <div className="fixed right-4 top-3 z-50 flex items-center gap-3 rounded-lg border border-slate-200 bg-white/95 px-3 py-2 text-xs shadow-lg backdrop-blur">
-          <span className="max-w-[180px] truncate font-medium text-slate-700">{session.user.email}</span>
+          <span className="max-w-[180px] truncate font-medium text-slate-700">{user.email}</span>
           <button onClick={() => signOut()} className="font-semibold text-indigo-600 hover:text-indigo-800">Sign out</button>
         </div>
         <AppContent />
