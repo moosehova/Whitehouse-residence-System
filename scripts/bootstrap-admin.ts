@@ -20,7 +20,7 @@ async function main() {
 
   const auth = createAuth({ DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL });
   const created = await auth.api.createUser({
-    body: { email, name, password, role: "admin", data: { propertyId: "Lusaka_Branch_001", isActive: true } },
+    body: { email, name, password, role: "admin", data: { propertyId: "Lusaka_Branch_001", staffRole: "admin", isActive: true } },
   });
   if (!created?.user?.id) throw new Error("Better Auth did not confirm administrator creation.");
   console.log(`Created initial administrator: ${created.user.email} (role: admin). Password was not printed.`);
