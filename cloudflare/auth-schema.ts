@@ -6,7 +6,8 @@ export const user = pgTable("user", {
   email: text("email").notNull().unique(),
   emailVerified: boolean("emailVerified").notNull().default(false),
   image: text("image"),
-  role: text("role").notNull().default("reception"),
+  role: text("role").notNull().default("user"),
+  staffRole: text("staff_role").notNull().default("reception"),
   propertyId: text("property_id").notNull().default("Lusaka_Branch_001"),
   isActive: boolean("is_active").notNull().default(true),
   banned: boolean("banned").notNull().default(false),
@@ -24,6 +25,7 @@ export const session = pgTable("session", {
   ipAddress: text("ipAddress"),
   userAgent: text("userAgent"),
   userId: text("userId").notNull().references(() => user.id, { onDelete: "cascade" }),
+  impersonatedBy: text("impersonatedBy"),
 }, (table) => ({ userIdIdx: index("session_user_id_idx").on(table.userId), expiresAtIdx: index("session_expires_at_idx").on(table.expiresAt) }));
 export const account = pgTable("account", {
   id: text("id").primaryKey(),
