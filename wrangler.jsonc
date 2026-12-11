@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whitehouse-crm",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-11",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "whitehouse-crm-files"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
