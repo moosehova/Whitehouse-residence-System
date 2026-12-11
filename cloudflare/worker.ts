@@ -1,4 +1,6 @@
-export interface Env {
+import { createAuth, type AuthEnv } from "./auth";
+
+export interface Env extends AuthEnv {
   ASSETS: Fetcher;
   FILES: R2Bucket;
 }
@@ -22,13 +24,21 @@ export default {
         service: "White House CRM",
         runtime: "cloudflare-workers",
         storage: "r2-bound",
-        database: "pending-neon-adapter",
-        authentication: "pending-better-auth",
+        database: "neon-configured",
+        authentication: "better-auth-mounted",
       });
     }
 
-    // API routes are deliberately not exposed until Better Auth session
-    // verification and role/property authorization are wired in.
+    if (url.pathname.startsWith("/api/auth/")) {
+      if (!env.DATABASE_URL || !env.BETTER_AUTH_SECRET || !env.BETTER_AUTH_URL) {
+        return json({ error: "Authentication service is not configured" }, 503);
+      }
+      const auth = createAuth(env);
+      return auth.handler(request);
+    }
+
+    // CRM business APIs stay closed until each route is migrated to Neon
+    // and protected with a verified Better Auth session + role/property checks.
     if (url.pathname.startsWith("/api/")) {
       return json({ error: "API route not configured" }, 503);
     }
