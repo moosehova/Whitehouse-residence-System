@@ -197,7 +197,7 @@ function AuthGate() {
 
   const allowedRoles: UserRole[] = ['admin', 'manager', 'reception', 'housekeeping', 'chef', 'waiter', 'accountant', 'hr', 'maintenance'];
   const user = session.user;
-  const role = allowedRoles.includes(user.role as UserRole) ? user.role as UserRole : null;
+  const role = allowedRoles.includes(user.staffRole as UserRole) ? user.role as UserRole : null;
 
   if (user.isActive === false || !role) {
     return (
