@@ -386,9 +386,15 @@ const initialTransactions: FinanceTransaction[] = [
   { id: 'T3', amount: 1500.00, type: 'expense', category: 'Supplies', description: 'Purchase of toilet amenities & soap stock', timestamp: '2026-07-11 16:15' }
 ];
 
-export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentRole, setCurrentRole] = useState<UserRole>('admin');
-  const [currentProperty, setCurrentProperty] = useState<string>('White House Lodge (Lusaka)');
+export const ERPProvider: React.FC<{
+  children: React.ReactNode;
+  initialRole: UserRole;
+  initialProperty: string;
+}> = ({ children, initialRole, initialProperty }) => {
+  // Role and property are supplied from the authenticated Better Auth session.
+  // This is UI state only; API authorization must independently verify the session.
+  const [currentRole, setCurrentRole] = useState<UserRole>(initialRole);
+  const [currentProperty, setCurrentProperty] = useState<string>(initialProperty);
   const [reservations, setReservations] = useState<EnterpriseReservation[]>([]);
   const [rooms, setRooms] = useState<Room[]>([]);
   const [inventory, setInventory] = useState<InventoryItem[]>([]);
